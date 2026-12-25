@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+reconnvia_product_prompt.md
+reconnvia_design_master_prompt.md
