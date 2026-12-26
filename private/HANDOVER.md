@@ -4,9 +4,10 @@ Public pages do not invent legal or commercial details. The following items stil
 
 ## Contact
 
-- No official contact email, phone number or postal address was provided.
-- The contact form saves a local enquiry draft and can download a copy. It does not deliver messages.
-- A verified delivery channel is required before the form can be presented as a submitted enquiry.
+- The contact form emails enquiries@reconnvia.com through Resend (`app/(site)/contact/actions.ts`). Replies go to the visitor.
+- It needs `RESEND_API_KEY` in Vercel and reconnvia.com verified in Resend. Mail for the domain is hosted by Zoho, so leave the existing MX and SPF records in place.
+- Spam protection is a hidden field and duplicate suppression. There is no rate limit; add a Vercel Firewall rule for POST requests to `/contact` if abuse appears.
+- No phone number or postal address was provided.
 
 ## Legal
 

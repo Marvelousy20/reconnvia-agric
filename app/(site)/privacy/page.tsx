@@ -29,34 +29,37 @@ export default function PrivacyPage() {
         <section className="mt-8 space-y-3">
           <h2 className="text-2xl">Purposes</h2>
           <p className="text-muted">
-            Information is used to prepare procurement workflows, keep local drafts and support
-            enquiry preparation. It is not used to create a live account or to send messages from
-            this website.
+            Workspace information is used to prepare procurement workflows and keep local drafts. It
+            is not used to create a live account. Details you submit through the contact form are
+            used to read and answer your enquiry.
           </p>
         </section>
 
         <section className="mt-8 space-y-3">
           <h2 className="text-2xl">Storage and retention</h2>
           <p className="text-muted">
-            Workspace records and enquiry drafts are stored in this browser session. They remain
-            until you reset the workspace or the browser session ends. Passwords entered on sign-in
-            or registration screens are not stored.
+            Workspace records are stored in this browser session. They remain until you reset the
+            workspace or the browser session ends. Passwords entered on sign-in or registration
+            screens are not stored. Contact form messages are delivered to our enquiries mailbox and
+            kept there as email correspondence.
           </p>
         </section>
 
         <section className="mt-8 space-y-3">
           <h2 className="text-2xl">Sharing</h2>
           <p className="text-muted">
-            Local records stay in the browser you are using. This website does not send enquiry or
-            procurement records to a remote service, including any AI service. If you download a draft, that file is saved on
-            your device.
+            Workspace records stay in the browser you are using. This website does not send
+            procurement records to a remote service, including any AI service. When you submit the
+            contact form, your name, email, organisation, enquiry type and message are sent to us
+            through Resend, our email delivery provider, and received by our email hosting provider.
+            If you download a copy, that file is saved on your device.
           </p>
         </section>
 
         <section className="mt-8 space-y-3">
           <h2 className="text-2xl">Security</h2>
           <p className="text-muted">
-            Because records are kept in the current browser session, anyone with access to that
+            Because workspace records are kept in the current browser session, anyone with access to that
             device and browser may be able to view them. Avoid entering sensitive documents or
             credentials.
           </p>
@@ -67,14 +70,15 @@ export default function PrivacyPage() {
           <p className="text-muted">
             Depending on applicable law, you may have rights to access, correct or delete personal
             information. You can delete local workspace records with the reset control in the
-            workspace. For other privacy questions, use the contact page.
+            workspace. For enquiries you have sent us, or other privacy questions, use the contact
+            page.
           </p>
         </section>
 
         <section className="mt-8 space-y-3">
           <h2 className="text-2xl">Contact</h2>
           <p className="text-muted">
-            Privacy enquiries can be prepared on the{" "}
+            Privacy enquiries can be sent through the{" "}
             <Link href="/contact?topic=privacy" className="font-semibold text-forest underline">
               contact page
             </Link>

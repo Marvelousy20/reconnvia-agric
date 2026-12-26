@@ -154,16 +154,6 @@ export interface ActivityItem {
   at: string;
 }
 
-export interface ContactEnquiry {
-  id: string;
-  name: string;
-  email: string;
-  organisation: string;
-  enquiryType: string;
-  message: string;
-  createdAt: string;
-}
-
 export interface NotificationPreferences {
   requestUpdates: boolean;
   quoteUpdates: boolean;
@@ -178,6 +168,5 @@ export interface WorkspaceState {
   orders: Order[];
   reports: IssueReport[];
   activity: ActivityItem[];
-  enquiries: ContactEnquiry[];
   notifications: NotificationPreferences;
 }

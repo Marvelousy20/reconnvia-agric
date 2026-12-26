@@ -6,6 +6,7 @@ export const site = {
     "Reconnvia is an AI-powered agricultural procurement platform designed to connect businesses with suitable suppliers, simplify bulk produce sourcing and enable smarter purchasing decisions.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en",
+  enquiriesEmail: "enquiries@reconnvia.com",
 } as const;
 
 export const navItems = [

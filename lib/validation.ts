@@ -1,12 +1,32 @@
 import { z } from "zod";
 import { cropCategories, currencies, units } from "@/lib/domain/types";
 
+export const enquiryTypeLabels = {
+  sourcing: "Sourcing produce",
+  supplying: "Supplying produce",
+  platform: "Using Reconnvia",
+  privacy: "Privacy enquiry",
+  other: "Other",
+} as const;
+
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Enter your name"),
-  email: z.email("Enter a valid business email"),
-  organisation: z.string().trim().min(2, "Enter your organisation"),
-  enquiryType: z.string().min(1, "Select an enquiry type"),
-  message: z.string().trim().min(20, "Write at least 20 characters"),
+  name: z.string().trim().min(2, "Enter your name").max(120, "Use 120 characters or fewer"),
+  email: z.email("Enter a valid business email").max(254, "Enter a valid business email"),
+  organisation: z
+    .string()
+    .trim()
+    .min(2, "Enter your organisation")
+    .max(160, "Use 160 characters or fewer"),
+  enquiryType: z
+    .string()
+    .refine((value) => Object.hasOwn(enquiryTypeLabels, value), "Select an enquiry type"),
+  message: z
+    .string()
+    .trim()
+    .min(20, "Write at least 20 characters")
+    .max(5000, "Use 5,000 characters or fewer"),
+  // Hidden from people. Automated submissions tend to fill it in.
+  leaveBlank: z.string().max(500).optional(),
 });
 
 export type ContactValues = z.infer<typeof contactSchema>;

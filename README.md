@@ -26,3 +26,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - Supplier workspace: profile, crop listings, relevant requests, quotations and orders
 
 Workspace records are kept in the current browser session. See `private/HANDOVER.md` for remaining integration and legal decisions.
+
+## Contact form email
+
+The contact form sends to `enquiries@reconnvia.com` through Resend. Set `RESEND_API_KEY` in the Vercel project, and in `.env.local` to send from a local build. Use a key with sending access restricted to `reconnvia.com`. Without the key, the form shows an error instead of confirming delivery.

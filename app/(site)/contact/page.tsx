@@ -17,15 +17,14 @@ export default function ContactPage() {
             Talk to us about sourcing, supplying or using Reconnvia.
           </h1>
           <p className="mt-5 text-lg text-muted">
-            Use the form to prepare an enquiry about commercial sourcing, supplier participation,
-            platform use or privacy. You can save a draft in this browser session or download a
-            copy for your records.
+            Send us an enquiry about commercial sourcing, supplier participation, platform use or
+            privacy. We will reply to the business email you provide.
           </p>
           <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
             <h2 className="text-xl">Privacy enquiries</h2>
             <p className="mt-2 text-sm text-muted">
-              For privacy questions, choose Privacy enquiry in the form. You can also open this page
-              with the privacy topic already selected.
+              For privacy questions, choose Privacy enquiry in the form so your message is easy to
+              identify.
             </p>
           </div>
         </div>

@@ -11,7 +11,6 @@ import {
 import { canTransition } from "@/lib/domain/orders";
 import type {
   ActivityItem,
-  ContactEnquiry,
   CropListing,
   IssueReport,
   NotificationPreferences,
@@ -41,7 +40,6 @@ const emptyState: WorkspaceState = {
   orders: [],
   reports: [],
   activity: [],
-  enquiries: [],
   notifications: {
     requestUpdates: true,
     quoteUpdates: true,
@@ -78,7 +76,6 @@ interface WorkspaceContextValue extends WorkspaceState {
   confirmReceipt: (orderId: string) => boolean;
   saveOrderNotes: (orderId: string, paymentNotes: string, transportNotes: string) => void;
   saveReport: (report: Omit<IssueReport, "id" | "createdAt">) => void;
-  saveEnquiry: (enquiry: Omit<ContactEnquiry, "id" | "createdAt">) => ContactEnquiry;
   saveNotifications: (prefs: NotificationPreferences) => void;
   recordVerification: (label: VerificationLabel, scope: string, reviewer: string) => void;
   resetWorkspace: () => void;
@@ -293,13 +290,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const saveEnquiry = useCallback((enquiry: Omit<ContactEnquiry, "id" | "createdAt">) => {
-    const current = getSnapshot();
-    const record = { ...enquiry, id: createId("enq"), createdAt: nowIso() };
-    write({ ...current, enquiries: [record, ...current.enquiries] });
-    return record;
-  }, []);
-
   const saveNotifications = useCallback((prefs: NotificationPreferences) => {
     const current = getSnapshot();
     write({ ...current, notifications: prefs });
@@ -344,7 +334,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       confirmReceipt,
       saveOrderNotes,
       saveReport,
-      saveEnquiry,
       saveNotifications,
       recordVerification,
       resetWorkspace,
@@ -362,7 +351,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       confirmReceipt,
       saveOrderNotes,
       saveReport,
-      saveEnquiry,
       saveNotifications,
       recordVerification,
       resetWorkspace,

@@ -2,32 +2,19 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
+import { sendEnquiry } from "@/app/(site)/contact/actions";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
+import { site } from "@/lib/config/site";
 import { downloadText } from "@/lib/download";
-import { useWorkspace } from "@/lib/storage/workspace";
-import { contactSchema, type ContactValues } from "@/lib/validation";
-
-const enquiryTypes = [
-  { value: "sourcing", label: "Sourcing produce" },
-  { value: "supplying", label: "Supplying produce" },
-  { value: "platform", label: "Using Reconnvia" },
-  { value: "privacy", label: "Privacy enquiry" },
-  { value: "other", label: "Other" },
-];
+import { contactSchema, enquiryTypeLabels, type ContactValues } from "@/lib/validation";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const topic = searchParams.get("topic");
-  const { saveEnquiry } = useWorkspace();
-  const [saved, setSaved] = useState<ContactValues | null>(null);
-
-  const defaultType = useMemo(() => {
-    if (topic === "privacy") return "privacy";
-    return "";
-  }, [topic]);
+  const [result, setResult] = useState<"sent" | "failed" | null>(null);
+  const [pending, startTransition] = useTransition();
 
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
@@ -35,18 +22,27 @@ export function ContactForm() {
       name: "",
       email: "",
       organisation: "",
-      enquiryType: defaultType,
+      enquiryType: searchParams.get("topic") === "privacy" ? "privacy" : "",
       message: "",
+      leaveBlank: "",
     },
   });
 
-  const onSave = form.handleSubmit((values) => {
-    saveEnquiry(values);
-    setSaved(values);
+  const onSend = form.handleSubmit((values) => {
+    setResult(null);
+    startTransition(async () => {
+      try {
+        const { ok } = await sendEnquiry(values);
+        if (ok) form.reset();
+        setResult(ok ? "sent" : "failed");
+      } catch {
+        setResult("failed");
+      }
+    });
   });
 
   return (
-    <form className="space-y-4" onSubmit={onSave} noValidate>
+    <form className="space-y-4" onSubmit={onSend} noValidate>
       <Field label="Name" htmlFor="name" error={form.formState.errors.name?.message}>
         <Input id="name" autoComplete="name" {...form.register("name")} />
       </Field>
@@ -67,9 +63,9 @@ export function ContactForm() {
       >
         <Select id="enquiryType" {...form.register("enquiryType")}>
           <option value="">Select an enquiry type</option>
-          {enquiryTypes.map((type) => (
-            <option key={type.value} value={type.value}>
-              {type.label}
+          {Object.entries(enquiryTypeLabels).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
             </option>
           ))}
         </Select>
@@ -77,8 +73,14 @@ export function ContactForm() {
       <Field label="Message" htmlFor="message" error={form.formState.errors.message?.message}>
         <Textarea id="message" {...form.register("message")} />
       </Field>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="leaveBlank">Leave this field blank</label>
+        <input id="leaveBlank" tabIndex={-1} autoComplete="off" {...form.register("leaveBlank")} />
+      </div>
       <div className="flex flex-wrap gap-3">
-        <Button type="submit">Save enquiry draft</Button>
+        <Button type="submit" disabled={pending}>
+          {pending ? "Sending…" : "Send enquiry"}
+        </Button>
         <Button
           type="button"
           variant="secondary"
@@ -89,19 +91,28 @@ export function ContactForm() {
                 `Name: ${values.name}`,
                 `Business email: ${values.email}`,
                 `Organisation: ${values.organisation}`,
-                `Enquiry type: ${values.enquiryType}`,
+                `Enquiry type: ${enquiryTypeLabels[values.enquiryType as keyof typeof enquiryTypeLabels]}`,
                 "",
                 values.message,
               ].join("\n"),
             );
           })}
         >
-          Download enquiry
+          Download a copy
         </Button>
       </div>
-      {saved ? (
+      {result === "sent" ? (
         <p className="text-sm text-forest" role="status">
-          Enquiry draft saved in this browser session. Download a copy if you want to keep it.
+          Thank you. Your enquiry has been sent, and we will reply by email.
+        </p>
+      ) : null}
+      {result === "failed" ? (
+        <p className="text-sm text-danger" role="alert">
+          Your enquiry could not be sent. Please try again, or email us at{" "}
+          <a href={`mailto:${site.enquiriesEmail}`} className="font-semibold underline">
+            {site.enquiriesEmail}
+          </a>
+          .
         </p>
       ) : null}
     </form>

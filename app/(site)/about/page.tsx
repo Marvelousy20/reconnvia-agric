@@ -84,7 +84,7 @@ export default function AboutPage() {
       <div className="mt-12">
         <CtaPanel
           title="Talk to us about sourcing or supplying."
-          copy="Share the context of your enquiry and keep a local copy of the message."
+          copy="Tell us what you buy or grow, and what you need from a procurement platform."
           primaryHref="/contact"
           primaryLabel="Contact us"
         />
