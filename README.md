@@ -1,6 +1,6 @@
 # Reconnvia
 
-Reconnvia is a B2B agricultural procurement platform. It connects commercial buyers with farmers, cooperatives and aggregators so businesses can prepare sourcing requests, review supplier information, compare quotations and coordinate orders.
+Reconnvia is an AI-powered B2B agricultural sourcing and procurement platform. It is designed to connect commercial buyers with farmers, cooperatives and aggregators so businesses can prepare sourcing requests, review supplier information, compare quotations and coordinate orders.
 
 ## Local development
 

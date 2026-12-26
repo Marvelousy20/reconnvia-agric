@@ -5,7 +5,11 @@ import { useId, useState } from "react";
 const items = [
   {
     q: "Who can use Reconnvia?",
-    a: "Reconnvia is designed for commercial agricultural buyers and for farmers, cooperatives and aggregators who supply produce in bulk. It is a procurement platform, not a consumer grocery shop.",
+    a: "Reconnvia is designed for businesses that buy agricultural produce in bulk, and for the farmers, cooperatives and aggregators who supply it.",
+  },
+  {
+    q: "How does Reconnvia use AI?",
+    a: "AI is central to how Reconnvia is designed: matching buyers with suitable suppliers, analysing requirements and helping teams compare quotations. In the workspace today, supplier matches come from comparing saved request and supplier details, with the reasons shown. Buyers and suppliers always make the final decision.",
   },
   {
     q: "How do quotations work?",

@@ -6,35 +6,47 @@ import { useState } from "react";
 const steps = [
   {
     icon: ClipboardList,
-    title: "Share what you need",
-    buyer:
-      "Buyers specify crop, volume, quality and delivery needs so suppliers can respond to a clear commercial requirement.",
-    supplier:
-      "Suppliers maintain availability and capacity so buyers can see what can realistically be offered.",
+    buyer: {
+      title: "Share your sourcing requirements",
+      copy: "Specify the produce, quantity, quality and delivery requirements your business needs.",
+    },
+    supplier: {
+      title: "Present what you can supply",
+      copy: "Describe your crops, capacity, location and harvest windows so buyers can see what you can realistically offer.",
+    },
   },
   {
     icon: Search,
-    title: "Find relevant suppliers",
-    buyer:
-      "Matching considers crop, location and availability, helping buyers focus on suppliers who can meet the request.",
-    supplier:
-      "Suppliers discover relevant requests that fit their crops, region and harvest windows.",
+    buyer: {
+      title: "Discover suppliers with AI",
+      copy: "Intelligent matching is designed to identify suitable suppliers based on capacity, location, availability and sourcing requirements.",
+    },
+    supplier: {
+      title: "Reach relevant demand with AI",
+      copy: "Intelligent matching is designed to bring forward buyer requirements that suit your crops, region and availability.",
+    },
   },
   {
     icon: Scale,
-    title: "Compare and agree",
-    buyer:
-      "Suppliers submit prices, quality and terms. Buyers compare offers and accept the one that fits the requirement.",
-    supplier:
-      "A quotation sets out quantity, price, quality, delivery estimate and commercial terms for the buyer to review.",
+    buyer: {
+      title: "Compare offers intelligently",
+      copy: "Evaluate supplier quotations, pricing, quality and commercial terms with AI-assisted insights.",
+    },
+    supplier: {
+      title: "Quote on clear terms",
+      copy: "Set out quantity, price, quality, delivery estimate and commercial terms in a format buyers can compare fairly.",
+    },
   },
   {
     icon: Truck,
-    title: "Coordinate delivery",
-    buyer:
-      "Both parties follow agreed milestones and confirm receipt once the produce has arrived.",
-    supplier:
-      "Suppliers update fulfilment as the order moves from preparation through dispatch and delivery.",
+    buyer: {
+      title: "Manage orders with confidence",
+      copy: "Coordinate procurement, monitor fulfilment and maintain visibility throughout the sourcing process.",
+    },
+    supplier: {
+      title: "Fulfil orders with confidence",
+      copy: "Keep buyers informed as produce moves from preparation through dispatch to delivery.",
+    },
   },
 ];
 
@@ -59,19 +71,20 @@ export function HowItWorksTabs() {
           </button>
         ))}
       </div>
-      <ol className="grid gap-4 md:grid-cols-4">
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => {
           const Icon = step.icon;
+          const { title, copy } = step[role];
           return (
-            <li key={step.title} className="relative rounded-2xl border border-line bg-surface p-5">
+            <li key={index} className="relative rounded-2xl border border-line bg-surface p-5">
               <div className="mb-4 flex items-center justify-between">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-forest text-leaf">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="tabular text-sm text-muted">0{index + 1}</span>
               </div>
-              <h3 className="text-lg text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted">{role === "buyer" ? step.buyer : step.supplier}</p>
+              <h3 className="text-lg text-ink">{title}</h3>
+              <p className="mt-2 text-sm text-muted">{copy}</p>
             </li>
           );
         })}

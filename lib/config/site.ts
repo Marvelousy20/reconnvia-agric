@@ -1,8 +1,9 @@
 export const site = {
   name: "Reconnvia",
   tagline: "Better sourcing. Stronger supply chains.",
+  positioning: "AI-Powered Agricultural Procurement",
   description:
-    "Connect with agricultural suppliers, source produce in bulk, compare quotations and coordinate orders from request to delivery.",
+    "Reconnvia is an AI-powered agricultural procurement platform designed to connect businesses with suitable suppliers, simplify bulk produce sourcing and enable smarter purchasing decisions.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en",
 } as const;

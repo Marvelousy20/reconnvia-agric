@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "For suppliers",
   description:
-    "Prepare a supplier profile, share harvest windows and respond to commercial agricultural demand.",
+    "Present your capacity and harvest windows on an AI-powered procurement platform designed to connect suppliers with relevant commercial demand.",
 };
 
 const benefits = [
@@ -19,8 +19,8 @@ const benefits = [
     copy: "Record estimated quantity, availability and harvest timing so buyers can judge whether a conversation is timely.",
   },
   {
-    title: "Buyer demand",
-    copy: "Review relevant requests and respond with quantity, price, quality, delivery estimate and commercial terms.",
+    title: "Relevant buyer demand",
+    copy: "Focus on requests that suit your crops and location, then respond with quantity, price, quality, delivery estimate and commercial terms.",
   },
   {
     title: "Fulfilment updates",
@@ -39,8 +39,9 @@ export default function ForSuppliersPage() {
               Turn your harvest into commercial opportunities.
             </h1>
             <p className="mt-5 text-lg text-muted">
-              Farmers, cooperatives and aggregators can prepare a profile, describe capacity and
-              respond to buyer requirements with structured quotations.
+              Farmers, cooperatives and aggregators can describe what they grow, how much they can
+              supply and when. Intelligent matching is designed to bring forward the buyer
+              requirements that fit.
             </p>
             <div className="mt-8">
               <ButtonLink href="/supplier/profile">Prepare a supplier profile</ButtonLink>

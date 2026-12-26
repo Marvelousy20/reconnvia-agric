@@ -4,9 +4,9 @@ import { CtaPanel } from "@/components/marketing/cta-panel";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "For buyers",
+  title: "AI-powered sourcing for commercial buyers",
   description:
-    "Source agricultural produce with structured requirements, comparable quotations and clearer order coordination.",
+    "Source agricultural produce in bulk with structured requirements, intelligent supplier matching, AI-assisted quotation comparison and clear order coordination.",
 };
 
 const benefits = [
@@ -15,12 +15,20 @@ const benefits = [
     copy: "Capture crop, quantity, unit, grade, destination and required date so suppliers can respond to the same brief.",
   },
   {
-    title: "Comparable quotations",
-    copy: "Review offered quantity, unit price, quality, delivery estimate, validity and terms side by side when units and currencies match.",
+    title: "Intelligent supplier matching",
+    copy: "Matching is designed to read your requirement against supplier capacity, location and availability, so your shortlist starts with businesses that fit.",
   },
   {
-    title: "Supplier availability",
-    copy: "See crop listings, estimated capacity and harvest windows reported by suppliers, with the date those details were last updated.",
+    title: "Clearer quotation decisions",
+    copy: "Review quantity, unit price, quality, delivery, validity and terms together. AI-assisted insights are intended to bring out the differences that matter.",
+  },
+  {
+    title: "Procurement assistance",
+    copy: "Assistance is designed to help your team turn a buying need into a complete specification and spot missing details before suppliers respond.",
+  },
+  {
+    title: "Supply availability",
+    copy: "See estimated capacity and harvest windows reported by suppliers, with the date they were last updated, to plan sourcing around real seasons.",
   },
   {
     title: "Order history",
@@ -37,8 +45,9 @@ export default function ForBuyersPage() {
             <p className="kicker">For buyers</p>
             <h1 className="mt-3 text-4xl md:text-6xl">Source with clarity, not guesswork.</h1>
             <p className="mt-5 text-lg text-muted">
-              Commercial buyers use Reconnvia to organise bulk agricultural sourcing. The aim is a
-              clearer requirement, comparable offers and a shared record of what was agreed.
+              Reconnvia gives commercial buyers an AI-powered way to approach bulk agricultural
+              sourcing: a clearer requirement, better-matched suppliers and a shared record of what
+              was agreed.
             </p>
             <div className="mt-8">
               <ButtonLink href="/buyer/requests/new">Prepare a sourcing request</ButtonLink>
@@ -56,7 +65,7 @@ export default function ForBuyersPage() {
         </div>
       </section>
       <section className="section-pad">
-        <div className="container-page grid gap-4 md:grid-cols-2">
+        <div className="container-page grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {benefits.map((benefit) => (
             <article key={benefit.title} className="rounded-2xl border border-line bg-surface p-6">
               <h2 className="text-2xl">{benefit.title}</h2>

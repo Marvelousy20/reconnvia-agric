@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           <h2 className="text-2xl">Sharing</h2>
           <p className="text-muted">
             Local records stay in the browser you are using. This website does not send enquiry or
-            procurement records to a remote service. If you download a draft, that file is saved on
+            procurement records to a remote service, including any AI service. If you download a draft, that file is saved on
             your device.
           </p>
         </section>

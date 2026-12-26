@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { site } from "@/lib/config/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Reconnvia — B2B agricultural procurement";
+export const alt = `${site.name} — ${site.positioning}`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -44,7 +45,7 @@ export default function OpenGraphImage() {
           Better sourcing. Stronger supply chains.
         </div>
         <div style={{ display: "flex", color: "#53645A", fontSize: 28 }}>
-          B2B agricultural procurement
+          {site.positioning}
         </div>
       </div>
     ),

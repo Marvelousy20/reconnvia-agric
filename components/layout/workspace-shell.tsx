@@ -58,7 +58,7 @@ export function WorkspaceShell({
           </div>
         </div>
       </div>
-      <div className="container-page grid gap-6 py-6 lg:grid-cols-[240px_1fr]">
+      <div className="container-page grid gap-6 py-6 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className={`${open ? "block" : "hidden"} lg:block`}>
           <nav className="rounded-2xl border border-line bg-surface p-3" aria-label={title}>
             {items.map((item) => {
@@ -78,7 +78,7 @@ export function WorkspaceShell({
             })}
           </nav>
         </aside>
-        <main id="content">{children}</main>
+        <main id="content" className="min-w-0">{children}</main>
       </div>
     </div>
   );

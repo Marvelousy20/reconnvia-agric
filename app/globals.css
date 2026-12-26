@@ -31,8 +31,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  border-color: var(--line);
+@layer base {
+  * {
+    border-color: var(--line);
+  }
 }
 
 html {

@@ -3,9 +3,9 @@ import { CtaPanel } from "@/components/marketing/cta-panel";
 import { HowItWorksTabs } from "@/components/marketing/how-it-works-tabs";
 
 export const metadata: Metadata = {
-  title: "How it works",
+  title: "How AI-powered agricultural sourcing works",
   description:
-    "See how Reconnvia helps buyers and suppliers move from a sourcing request to quotations and coordinated delivery.",
+    "See how Reconnvia is designed to take buyers from sourcing requirements to AI-assisted supplier discovery, quotation comparison and coordinated orders.",
 };
 
 export default function HowItWorksPage() {
@@ -16,9 +16,9 @@ export default function HowItWorksPage() {
         Four steps from a clear requirement to a coordinated order.
       </h1>
       <p className="mt-5 max-w-2xl text-lg text-muted">
-        Reconnvia is designed around commercial procurement. Buyers describe what they need.
-        Suppliers respond with offers. Both parties then keep the agreed order visible through
-        delivery. The steps below describe how that procurement path is organised.
+        Reconnvia is an AI-powered platform built around the way businesses buy produce. A clear
+        requirement comes first. Intelligent matching and comparison are designed to narrow the
+        options, and people on both sides agree the terms.
       </p>
       <div className="mt-10">
         <HowItWorksTabs />

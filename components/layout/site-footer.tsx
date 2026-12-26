@@ -9,8 +9,8 @@ export function SiteFooter() {
         <div className="space-y-3">
           <Logo />
           <p className="max-w-xs text-sm text-muted">
-            B2B agricultural procurement for commercial buyers, farmers, cooperatives and
-            aggregators.
+            The AI-powered agricultural procurement platform for commercial buyers, farmers,
+            cooperatives and aggregators.
           </p>
         </div>
         <FooterGroup title="Platform" items={footerNav.product} />

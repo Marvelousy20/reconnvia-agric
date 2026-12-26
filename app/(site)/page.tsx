@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { AiProcurement } from "@/components/marketing/ai-procurement";
 import { CtaPanel } from "@/components/marketing/cta-panel";
 import { Faq } from "@/components/marketing/faq";
 import { HowItWorksTabs } from "@/components/marketing/how-it-works-tabs";
 import { ButtonLink } from "@/components/ui/button";
+import { site } from "@/lib/config/site";
 import { categoryExamples, categoryLabels } from "@/lib/domain/catalog";
 import type { CropCategory } from "@/lib/domain/types";
 
@@ -40,13 +42,12 @@ export default function HomePage() {
       <section className="border-b border-line">
         <div className="container-page grid items-stretch gap-8 py-10 lg:grid-cols-12 lg:py-14">
           <div className="flex flex-col justify-center lg:col-span-6">
-            <p className="kicker">B2B agricultural procurement</p>
+            <p className="kicker">{site.positioning}</p>
             <h1 className="mt-4 max-w-xl text-[2.4rem] leading-[1.05] text-ink md:text-6xl lg:text-[4.25rem]">
               Better sourcing. Stronger supply chains.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">
-              Connect with agricultural suppliers, source produce in bulk, compare quotations and
-              coordinate orders from request to delivery.
+              {site.description}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/buyer/requests/new">Source agricultural produce</ButtonLink>
@@ -74,9 +75,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AiProcurement />
+
       <section className="section-pad">
         <div className="container-page">
-          <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="kicker">Crop categories</p>
               <h2 className="mt-2 text-3xl md:text-4xl">Scope for commercial sourcing</h2>
@@ -115,7 +118,7 @@ export default function HomePage() {
             <h2 className="relative z-10 mt-3 text-3xl">Source with clarity, not guesswork.</h2>
             <ul className="relative z-10 mt-5 space-y-3 text-sm text-canvas/85">
               <li>Set crop, quantity, grade, destination and required date in one request.</li>
-              <li>Compare quotations on price, quality, delivery and commercial terms.</li>
+              <li>Weigh price, quality, delivery and commercial terms on a like-for-like basis.</li>
               <li>Keep order milestones and agreed terms in one place.</li>
             </ul>
             <div className="relative z-10 mt-6">

@@ -63,6 +63,15 @@ export default function TrustPage() {
             or agreed payment and transport arrangements.
           </p>
         </article>
+        <article className="rounded-2xl border border-line bg-surface p-6 md:col-span-2">
+          <h2 className="text-2xl">AI and human judgement</h2>
+          <p className="mt-3 max-w-3xl text-muted">
+            Reconnvia is designed so that AI supports sourcing decisions and people make them. A
+            recommendation should always show the reasons behind it, and should never be read as
+            verification of a supplier. In the workspace today, supplier matches come from comparing
+            saved request and supplier details, with each reason listed.
+          </p>
+        </article>
       </div>
 
       <div className="mt-12">

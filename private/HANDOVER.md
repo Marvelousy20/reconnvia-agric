@@ -21,6 +21,14 @@ Public pages do not invent legal or commercial details. The following items stil
 - No platform subscription prices or commissions were published.
 - Checkout, escrow, wallets and logistics booking are out of scope.
 
+## AI positioning
+
+- Reconnvia is positioned publicly as an AI-powered platform, by owner instruction. This replaces the "B2B agricultural procurement" eyebrow and the "do not market AI" guidance in `reconnvia_product_prompt.md`.
+- No AI model or service is connected. `lib/domain/matching.ts` compares saved records using fixed rules, and quotation comparison is a side-by-side view.
+- Public copy describes AI capabilities as designed or intended. The FAQ and Trust pages state how matching works in the workspace today. Update both when an AI service goes live.
+- The Privacy Policy states that records are not sent to any AI service. Revise it before connecting one.
+- Have the "AI-powered" claim reviewed against advertising rules in each launch market while these capabilities are unbuilt.
+
 ## Product
 
 - Authentication, shared records, notifications, moderation and document storage are not connected.

@@ -12,7 +12,8 @@ import { profileSchema, type ProfileValues } from "@/lib/validation";
 
 export default function SupplierProfilePage() {
   const { supplierProfile, saveProfile } = useWorkspace();
-  const [photoNames, setPhotoNames] = useState<string[]>(supplierProfile?.photoNames ?? []);
+  const [selectedPhotos, setSelectedPhotos] = useState<string[] | null>(null);
+  const photoNames = selectedPhotos ?? supplierProfile?.photoNames ?? [];
   const [saved, setSaved] = useState(false);
   const form = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
@@ -40,7 +41,6 @@ export default function SupplierProfilePage() {
       supplierType: supplierProfile.supplierType,
       about: supplierProfile.about ?? "",
     });
-    setPhotoNames(supplierProfile.photoNames ?? []);
   }, [form, supplierProfile]);
 
   return (
@@ -110,7 +110,7 @@ export default function SupplierProfilePage() {
               multiple
               onChange={(event) => {
                 const names = Array.from(event.target.files ?? []).map((file) => file.name);
-                setPhotoNames(names);
+                setSelectedPhotos(names);
               }}
             />
           </Field>

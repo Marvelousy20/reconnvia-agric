@@ -33,8 +33,8 @@ export default function BuyerSuppliersPage() {
       <div>
         <h1 className="text-3xl">Suppliers</h1>
         <p className="mt-2 text-muted">
-          Search uses supplier records saved in this browser session. Match reasons come from those
-          records, not from ranking scores.
+          Supplier records saved in this browser session are compared with your open request. Each
+          match lists the reasons it fits.
         </p>
       </div>
       <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 md:grid-cols-4">

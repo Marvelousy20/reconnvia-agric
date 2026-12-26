@@ -25,16 +25,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · B2B agricultural procurement`,
+    default: `${site.name} · ${site.positioning}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   openGraph: {
-    title: `${site.name} · B2B agricultural procurement`,
-    description: site.description,
     siteName: site.name,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 

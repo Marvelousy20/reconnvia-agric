@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Reconnvia",
     short_name: "Reconnvia",
-    description:
-      "B2B agricultural procurement for commercial buyers, farmers, cooperatives and aggregators.",
+    description: site.description,
     start_url: "/",
     display: "standalone",
     background_color: "#F7F6F0",

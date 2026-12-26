@@ -20,7 +20,7 @@ export default function TermsPage() {
         <section className="mt-10 space-y-3">
           <h2 className="text-2xl">Platform purpose</h2>
           <p className="text-muted">
-            Reconnvia is a B2B agricultural procurement platform. It is designed to help commercial
+            Reconnvia is an AI-powered B2B agricultural procurement platform. It is designed to help commercial
             buyers and agricultural suppliers organise requests, quotations and order information.
           </p>
         </section>
@@ -60,6 +60,15 @@ export default function TermsPage() {
               trust and verification
             </Link>{" "}
             page for more detail.
+          </p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-2xl">Matching and AI-assisted insights</h2>
+          <p className="text-muted">
+            Supplier matches, comparisons and any AI-assisted insights are provided to support your
+            decision. They may be incomplete or inaccurate and are not professional advice. Check
+            important details with the other party before you commit.
           </p>
         </section>
 
